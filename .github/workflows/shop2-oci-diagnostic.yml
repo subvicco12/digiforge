@@ -1,0 +1,161 @@
+name: Shop 2 OCI-only diagnostic
+
+on:
+  workflow_dispatch:
+    inputs:
+      plan_sha256:
+        description: SHA-256 of the independently approved OCI diagnostic plan
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: shop2-public-oci-diagnostic
+  cancel-in-progress: false
+
+jobs:
+  diagnose:
+    if: >-
+      github.repository == 'subvicco12/digiforge' &&
+      github.event.repository.visibility == 'public' &&
+      github.event_name == 'workflow_dispatch' &&
+      github.run_attempt == 1 &&
+      github.ref == 'refs/heads/engineering/shop2-oci-diagnostic-v1' &&
+      github.ref == vars.DF_OCI_DIAG_REF &&
+      github.sha == vars.DF_OCI_DIAG_SHA &&
+      github.actor == 'subvicco12' &&
+      github.actor == vars.DF_OCI_DIAG_ACTOR &&
+      github.triggering_actor == vars.DF_OCI_DIAG_ACTOR &&
+      inputs.plan_sha256 == vars.DF_OCI_DIAG_PLAN_SHA256 &&
+      inputs.plan_sha256 == 'b032fb7de9df2d37e7b8b8c7b60a015201621e0901231583d7ad74563fe087b8'
+    runs-on: ubuntu-24.04
+    environment: shop2-public-oci-diagnostic
+    timeout-minutes: 10
+    steps:
+      - name: Check out exact public OCI diagnostic sources
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 1
+          persist-credentials: false
+          submodules: false
+          lfs: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /infrastructure/oci-diagnostic/acquire.py
+            /infrastructure/oci-diagnostic/oci_only.py
+            /infrastructure/oci-diagnostic/plan.json
+
+      - name: Verify runner and execute one bounded OCI diagnostic
+        working-directory: infrastructure/oci-diagnostic
+        shell: bash
+        timeout-minutes: 5
+        env:
+          EXPECTED_SHA: ${{ vars.DF_OCI_DIAG_SHA }}
+          APPROVED_PLAN: ${{ vars.DF_OCI_DIAG_PLAN_SHA256 }}
+        run: |
+          set -euo pipefail
+          test "$RUNNER_ENVIRONMENT" = github-hosted
+          test "$RUNNER_ARCH" = X64
+          test "$(uname -m)" = x86_64
+          grep -qx 'VERSION_ID="24.04"' /etc/os-release
+          test "$(df -Pk "$RUNNER_TEMP" | awk 'NR==2 {print $4}')" -ge 8388608
+          test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
+          test "$APPROVED_PLAN" = b032fb7de9df2d37e7b8b8c7b60a015201621e0901231583d7ad74563fe087b8
+          sha256sum --strict -c - <<'PINS'
+          44696f705d1687c9001d4ee8ed21cdccc6b2c6ea0cdbaec1e725efd488034563  acquire.py
+          2c14d547955c5afa2ccfe8d35750448c9783e4be9db166142752c5a3a58ba655  oci_only.py
+          b032fb7de9df2d37e7b8b8c7b60a015201621e0901231583d7ad74563fe087b8  plan.json
+          PINS
+          umask 077
+          work=$(mktemp -d "$RUNNER_TEMP/shop2-oci-diag.XXXXXXXX")
+          trap 'rm -rf -- "$work"' EXIT
+          trap 'exit 130' INT
+          trap 'exit 143' TERM
+          set +e
+          timeout --kill-after=10s 180s env -i PATH=/usr/bin:/bin HOME="$work" TMPDIR="$work" LC_ALL=C \
+            /usr/bin/python3 -B -s oci_only.py plan.json </dev/null 2>/dev/null |
+            head -c 8193 > "$work/receipt.json"
+          result=("${PIPESTATUS[@]}")
+          set -e
+          test "${result[1]}" = 0
+          /usr/bin/python3 - "$work/receipt.json" "${result[0]}" "$GITHUB_STEP_SUMMARY" <<'PY'
+          import base64
+          import hashlib
+          import json
+          import pathlib
+          import re
+          import sys
+
+          pin = "sha256:9a04f13b3f80ef056361e30868593b1cfd2279fe19e4081cb93a90bf56819d6a"
+          outcome = {
+              "base_pin": pin, "registry_budget_bytes": 268435456,
+              "dependency_admitted": False, "sealed": False, "native_execution_authorized": False,
+          }
+          stages = {"OCI", "OCI_TOKEN", "OCI_MANIFEST", "OCI_CONFIG", "OCI_LAYER", "OCI_INSTALLED_STATUS"}
+          codes = {
+              "HTTP_STATUS", "TIMEOUT", "TRANSPORT", "TAR_INVALID", "INVALID_JSON", "IO_FAILURE",
+              "VALIDATION", "BUDGET_EXCEEDED", "PARTIAL_BODY", "BODY_LIMIT", "EMPTY_BODY",
+              "OCI_DIGEST_MISMATCH", "OCI_SIZE_MISMATCH", "LAYER_COUNT", "WRONG_PLATFORM",
+              "INSTALLED_STATUS_MISSING",
+          }
+
+          def require(condition):
+              if not condition:
+                  raise ValueError
+
+          raw = pathlib.Path(sys.argv[1]).read_bytes()
+          rc = int(sys.argv[2])
+          exit_code = rc or 1
+          if rc in (124, 137):
+              outcome.update(status="INCOMPLETE", diagnostic={"stage": "OCI", "code": "WATCHDOG"})
+          else:
+              try:
+                  require(0 < len(raw) <= 8192)
+                  receipt = json.loads(raw)
+                  require(receipt["base_pin"] == pin)
+                  require(all(receipt[k] is False for k in
+                              ("dependency_admitted", "sealed", "native_execution_authorized")))
+                  size = receipt["registry_bytes_consumed"]
+                  require(type(size) is int and 0 <= size <= 268435457)
+                  if rc == 0 and receipt["status"] == "OBSERVED_ONLY":
+                      base = receipt["base"]
+                      require(base["platform"] == "linux/amd64")
+                      require(re.fullmatch("[0-9a-f]{64}", base["installed_status_sha256"]))
+                      require("sha256:" + base["manifest"]["sha256"] == pin)
+                      safe_base = {"platform": "linux/amd64",
+                                   "installed_status_sha256": base["installed_status_sha256"]}
+                      total = 0
+                      for section, limit in (("manifest", 1048576), ("config", 1048576), ("layer", 134217728)):
+                          record = base[section]
+                          require(type(record["bytes"]) is int and 0 < record["bytes"] <= limit)
+                          require(re.fullmatch("[0-9a-f]{64}", record["sha256"]))
+                          total += record["bytes"]
+                          safe_base[section] = {"bytes": record["bytes"], "sha256": record["sha256"]}
+                      require(total <= size <= 268435456)
+                      outcome.update(status="OBSERVED_ONLY", base=safe_base)
+                      exit_code = 0
+                  elif rc == 1 and receipt["status"] == "INCOMPLETE":
+                      error = receipt["diagnostic"]
+                      require(error["stage"] in stages and error["code"] in codes)
+                      safe_error = {k: error[k] for k in ("stage", "code")}
+                      if "http_status" in error:
+                          status = error["http_status"]
+                          require(error["code"] == "HTTP_STATUS" and type(status) is int and 400 <= status <= 599)
+                          safe_error["http_status"] = status
+                      outcome.update(status="INCOMPLETE", diagnostic=safe_error)
+                  else:
+                      raise ValueError
+                  outcome["registry_bytes_consumed"] = size
+              except (AttributeError, KeyError, TypeError, ValueError):
+                  outcome.update(status="INCOMPLETE", diagnostic={"stage": "OCI", "code": "RECEIPT_INVALID"})
+          body = json.dumps(outcome, sort_keys=True, separators=(",", ":")).encode()
+          begin = f"OCI_DIAGNOSTIC_BEGIN {len(body)} 1 {hashlib.sha256(body).hexdigest()}"
+          end = f"OCI_DIAGNOSTIC_END {outcome['status']}"
+          print(begin, "OCI_DIAGNOSTIC_PART 1 " + base64.b64encode(body).decode(), end, sep="\n")
+          with open(sys.argv[3], "a", encoding="utf-8") as summary:
+              summary.write(begin + "\n" + end + "\n")
+          raise SystemExit(exit_code)
+          PY
