@@ -1,0 +1,231 @@
+{
+  "schema": 1,
+  "ubuntu_platform_digest": "sha256:9a04f13b3f80ef056361e30868593b1cfd2279fe19e4081cb93a90bf56819d6a",
+  "snapshot": "https://snapshot.ubuntu.com/ubuntu/20261129T000000Z/",
+  "svn_root": "https://develop.svn.wordpress.org/!svn/rvr/65819/tags/7.1.5/tests/phpunit/",
+  "svn_manifest_sha256": "da2a0022f26c62c46cfc99ff9dbbe3c9c1ee63b47b48c79275b864bf845b0f6b",
+  "php_signer": "C28D937575603EB4ABB725861C0779DC5C0A9DE4",
+  "assets": [
+    {
+      "name": "php-source",
+      "url": "https://www.php.net/distributions/php-8.3.37.tar.xz",
+      "sha256": "0237af84478b7a7649d3964153f1b8653d622550b846f56d63062de683fb86bb"
+    },
+    {
+      "name": "php-signature",
+      "url": "https://www.php.net/distributions/php-8.3.37.tar.xz.asc",
+      "sha256": null
+    },
+    {
+      "name": "php-key",
+      "url": "https://keys.openpgp.org/vks/v1/by-fingerprint/C28D937575603EB4ABB725861C0779DC5C0A9DE4",
+      "sha256": null
+    },
+    {
+      "name": "wordpress",
+      "url": "https://wordpress.org/wordpress-7.1.5.zip",
+      "sha256": "cd44160a3fcce179fe170331132fcfc05e84e2f9284e2aad38df2aea6edaeab1"
+    },
+    {
+      "name": "composer-phar",
+      "url": "https://getcomposer.org/download/2.8.8/composer.phar",
+      "sha256": null
+    },
+    {
+      "name": "playwright",
+      "url": "https://registry.npmjs.org/playwright/-/playwright-1.62.1.tgz",
+      "sha256": "1982556a882b246ccb7c16337fab5e4e790292b69f835a2db1011dddc440ed98"
+    },
+    {
+      "name": "playwright-core",
+      "url": "https://registry.npmjs.org/playwright-core/-/playwright-core-1.62.1.tgz",
+      "sha256": "954be1e183d0ddb9748fe0d2d08b0b66a9210c74dd75c397aeb70303b9f08a00"
+    },
+    {
+      "name": "chromium-1234",
+      "url": "https://cdn.playwright.dev/builds/cft/151.0.7922.34/linux64/chrome-linux64.zip",
+      "sha256": null
+    },
+    {
+      "name": "headless-1234",
+      "url": "https://cdn.playwright.dev/builds/cft/151.0.7922.34/linux64/chrome-headless-shell-linux64.zip",
+      "sha256": null
+    },
+    {
+      "name": "ffmpeg-1011",
+      "url": "https://cdn.playwright.dev/dbazure/download/playwright/builds/ffmpeg/1011/ffmpeg-linux.zip",
+      "sha256": null
+    },
+    {
+      "name": "composer-myclabs--deep-copy",
+      "url": "https://codeload.github.com/myclabs/DeepCopy/legacy.zip/8680aa248f8e07bc8fb43f56f0f5fc77a0c96aae",
+      "sha256": "56bd5cff0d8ac15818301fcc26712dfeffef322d2120bb4f4d67dca8089e6380"
+    },
+    {
+      "name": "composer-nikic--php-parser",
+      "url": "https://codeload.github.com/nikic/PHP-Parser/legacy.zip/9e33da9553fe7786f0962b35f4e4ecf01be89def",
+      "sha256": "c307260c466a105f12460f1866dc3600938ef4f7f8665e86f0d743a544848846"
+    },
+    {
+      "name": "composer-phar-io--manifest",
+      "url": "https://codeload.github.com/phar-io/manifest/legacy.zip/54750ef60c58e43759730615a392c31c80e23176",
+      "sha256": "b4368b44d24c60a0561e1e1284daa8743dfb2fd78dafeaec84849b264f045a75"
+    },
+    {
+      "name": "composer-phar-io--version",
+      "url": "https://codeload.github.com/phar-io/version/legacy.zip/4f7fd7836c6f332bb2933569e566a0d6c4cbed74",
+      "sha256": "4f6f4fab8bfeac95934cec75be23743e38b6d864876f52dcdd5b54e003fcab55"
+    },
+    {
+      "name": "composer-phpstan--phpstan",
+      "url": "https://codeload.github.com/phpstan/phpstan/legacy.zip/6155239b488e95d26d1ebd95c6b4bb294d7f09db",
+      "sha256": "ac1c4239ee142c7e3fec97f929008e778b77736993624a46c7afff6d9c2ae069"
+    },
+    {
+      "name": "composer-phpunit--php-code-coverage",
+      "url": "https://codeload.github.com/sebastianbergmann/php-code-coverage/legacy.zip/85402a822d1ecf1db1096959413d35e1c37cf1a5",
+      "sha256": "12d11694f8f483426ddd61957af602bdb8e0ce785e79ed6c13f9ece6313c7211"
+    },
+    {
+      "name": "composer-phpunit--php-file-iterator",
+      "url": "https://codeload.github.com/sebastianbergmann/php-file-iterator/legacy.zip/cf1c2e7c203ac650e352f4cc675a7021e7d1b3cf",
+      "sha256": "d9b2fe0929a3a844490dd9d32dbbd09a19713e3356e0199b26bc0c181c6a0790"
+    },
+    {
+      "name": "composer-phpunit--php-invoker",
+      "url": "https://codeload.github.com/sebastianbergmann/php-invoker/legacy.zip/5a10147d0aaf65b58940a0b72f71c9ac0423cc67",
+      "sha256": "d091fc2206ce86ff8664068b04952c8d8ff6dc12b7d864c1a8bf92c4adb416ef"
+    },
+    {
+      "name": "composer-phpunit--php-text-template",
+      "url": "https://codeload.github.com/sebastianbergmann/php-text-template/legacy.zip/5da5f67fc95621df9ff4c4e5a84d6a8a2acf7c28",
+      "sha256": "98a2b504e34e4b99e433f6d738b877d5847ea9b2800f7d8534f147eebf3fc839"
+    },
+    {
+      "name": "composer-phpunit--php-timer",
+      "url": "https://codeload.github.com/sebastianbergmann/php-timer/legacy.zip/5a63ce20ed1b5bf577850e2c4e87f4aa902afbd2",
+      "sha256": "cacc8ec54d593bfaa1627bc67e110b0ef9d2f1d2ae98007d8b2bcc4fbc3f2f3c"
+    },
+    {
+      "name": "composer-phpunit--phpunit",
+      "url": "https://codeload.github.com/sebastianbergmann/phpunit/legacy.zip/8b5f757e8e92071bfdbfa93943f94f84c4e31007",
+      "sha256": "20d2b4fdb3f072ba5740fe62f1f09ac11b845cab1fd78979eac208c0b8bfc8b1"
+    },
+    {
+      "name": "composer-sebastian--cli-parser",
+      "url": "https://codeload.github.com/sebastianbergmann/cli-parser/legacy.zip/2b56bea83a09de3ac06bb18b92f068e60cc6f50b",
+      "sha256": "6977848d482e18a3524e33d2b096b2c5ffe9aed0b92d7fafab9cd406a42d39a3"
+    },
+    {
+      "name": "composer-sebastian--code-unit",
+      "url": "https://codeload.github.com/sebastianbergmann/code-unit/legacy.zip/1fc9f64c0927627ef78ba436c9b17d967e68e120",
+      "sha256": "f51e89b8ecce2a310a2cef0d7e8256378540fe1da91daa7a25a5e50c0ae87413"
+    },
+    {
+      "name": "composer-sebastian--code-unit-reverse-lookup",
+      "url": "https://codeload.github.com/sebastianbergmann/code-unit-reverse-lookup/legacy.zip/ac91f01ccec49fb77bdc6fd1e548bc70f7faa3e5",
+      "sha256": "4a6a9beb03ba89c65df74e0200eef997aed640f362a94a224e61aa3ffe5f32c0"
+    },
+    {
+      "name": "composer-sebastian--comparator",
+      "url": "https://codeload.github.com/sebastianbergmann/comparator/legacy.zip/e4df00b9b3571187db2831ae9aada2c6efbd715d",
+      "sha256": "2be31fd7f367bca3d6353a3be9dcab6089ad767512d2378cfbebb4c65e0d4dab"
+    },
+    {
+      "name": "composer-sebastian--complexity",
+      "url": "https://codeload.github.com/sebastianbergmann/complexity/legacy.zip/25f207c40d62b8b7aa32f5ab026c53561964053a",
+      "sha256": "cf9c65e4ff20ad35af517f646980680fe8634c8a55c50c74f1a37af6d1371ccd"
+    },
+    {
+      "name": "composer-sebastian--diff",
+      "url": "https://codeload.github.com/sebastianbergmann/diff/legacy.zip/ba01945089c3a293b01ba9badc29ad55b106b0bc",
+      "sha256": "b7a65f298dbcd8897ad0524bce9a20129878153d6ce50764fef238e6eac8bdb0"
+    },
+    {
+      "name": "composer-sebastian--environment",
+      "url": "https://codeload.github.com/sebastianbergmann/environment/legacy.zip/830c43a844f1f8d5b7a1f6d6076b784454d8b7ed",
+      "sha256": "f653465ac3278f2109df985a8cfab6bb8a0524f4f0861d4e993f001b872d0408"
+    },
+    {
+      "name": "composer-sebastian--exporter",
+      "url": "https://codeload.github.com/sebastianbergmann/exporter/legacy.zip/4352c1a3df741a7ba9e61af6fed51d1fee41cbf7",
+      "sha256": "abe979ab6624fab6358a520fff2af5fdb052ea9b50817d9a1de87be2d659d1d6"
+    },
+    {
+      "name": "composer-sebastian--global-state",
+      "url": "https://codeload.github.com/sebastianbergmann/global-state/legacy.zip/b6781316bdcd28260904e7cc18ec983d0d2ef4f6",
+      "sha256": "d988a1c4ec450cec9ee6f7b50f96f7ab61815267cb8be35e517190c4fb5bc125"
+    },
+    {
+      "name": "composer-sebastian--lines-of-code",
+      "url": "https://codeload.github.com/sebastianbergmann/lines-of-code/legacy.zip/e1e4a170560925c26d424b6a03aed157e7dcc5c5",
+      "sha256": "4fa88d32b1bdf8d2b0136bdfd9c591360a9867a2609c0ee3d7d857cdf2d28af9"
+    },
+    {
+      "name": "composer-sebastian--object-enumerator",
+      "url": "https://codeload.github.com/sebastianbergmann/object-enumerator/legacy.zip/5c9eeac41b290a3712d88851518825ad78f45c71",
+      "sha256": "c132dcacda3e4e0967aeabf068fa83f3f492a351c34bcd8f5101227ec01f0585"
+    },
+    {
+      "name": "composer-sebastian--object-reflector",
+      "url": "https://codeload.github.com/sebastianbergmann/object-reflector/legacy.zip/b4f479ebdbf63ac605d183ece17d8d7fe49c15c7",
+      "sha256": "4f673297cc7e85c41c8658c202e01ead4adae48d6c870ec070941bcfb50bb53c"
+    },
+    {
+      "name": "composer-sebastian--recursion-context",
+      "url": "https://codeload.github.com/sebastianbergmann/recursion-context/legacy.zip/c85be6922b7fd365942b986b9a50397d65407611",
+      "sha256": "feb58753673125c8410b3009f33b6ba352837cf98bb2a8b60bed6185a3d0a86e"
+    },
+    {
+      "name": "composer-sebastian--resource-operations",
+      "url": "https://codeload.github.com/sebastianbergmann/resource-operations/legacy.zip/05d5692a7993ecccd56a03e40cd7e5b09b1d404e",
+      "sha256": "c246e970082c25dcb0aa733fb4e77a70fa94bd7cb46c2d24f9be65fd74c3d3a0"
+    },
+    {
+      "name": "composer-sebastian--type",
+      "url": "https://codeload.github.com/sebastianbergmann/type/legacy.zip/75e2c2a32f5e0b3aef905b9ed0b179b953b3d7c7",
+      "sha256": "8507e504e5e67b8ac937a96373d980464fd8c1fa7211dd3f14fe2e2cccda6e2f"
+    },
+    {
+      "name": "composer-sebastian--version",
+      "url": "https://codeload.github.com/sebastianbergmann/version/legacy.zip/c6c1022351a901512170118436c764e473f6de8c",
+      "sha256": "e1c5424e05207360f511745290144dcad1df69f1789fd97eb0d1819a145f47af"
+    },
+    {
+      "name": "composer-squizlabs--php_codesniffer",
+      "url": "https://codeload.github.com/PHPCSStandards/PHP_CodeSniffer/legacy.zip/bbdc3d0532623e21838b7041a4364383a8126f96",
+      "sha256": "c740ffe729faabd73f307cd17b0764576da4cc2e25bf073aa01e421af35dcba5"
+    },
+    {
+      "name": "composer-theseer--tokenizer",
+      "url": "https://codeload.github.com/theseer/tokenizer/legacy.zip/b7489ce515e168639d17feec34b8847c326b0b3c",
+      "sha256": "1e9d6a207878ecb85c948cb5b569a77f20bdcd99666ce2f03479dab175198524"
+    },
+    {
+      "name": "composer-yoast--phpunit-polyfills",
+      "url": "https://codeload.github.com/Yoast/PHPUnit-Polyfills/legacy.zip/9cf2ccd990eadfc4a1e390592d4731e590b2c618",
+      "sha256": "2fdb023a5ab119311865a64b9d673f278e97b4dbf99bc456e6caaff4da9bd24c"
+    },
+    {
+      "name": "numpy-2.2.6-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "url": "https://files.pythonhosted.org/packages/8c/3d/1e1db36cfd41f895d266b103df00ca5b3cbe965184df824dec5c08c6b803/numpy-2.2.6-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "sha256": "fd83c01228a688733f1ded5201c678f0c53ecc1006ffbc404db9f7a899ac6249"
+    },
+    {
+      "name": "opencv_python_headless-4.12.0.88-cp37-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+      "url": "https://files.pythonhosted.org/packages/89/53/e19c21e0c4eb1275c3e2c97b081103b6dfb3938172264d283a519bf728b9/opencv_python_headless-4.12.0.88-cp37-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+      "sha256": "236c8df54a90f4d02076e6f9c1cc763d794542e886c576a6fee46ec8ff75a7a9"
+    },
+    {
+      "name": "pillow-13.0.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+      "url": "https://files.pythonhosted.org/packages/e6/99/fdf65cc539e266ab93546c261bdf98411fe165c6e4e13f9dbf597097192b/pillow-13.0.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+      "sha256": "42d63be3af4f9b951b199b0a9d23365d37ab14687e6d77b74940432c8515c4ca"
+    }
+  ],
+  "composer_source_only": {
+    "name": "doctrine/instantiator",
+    "url": "https://codeload.github.com/doctrine/instantiator/zip/c6222283fa3f4ac679f8b9ced9a4e23f163e80d0",
+    "commit": "c6222283fa3f4ac679f8b9ced9a4e23f163e80d0",
+    "tree": "f98fc4a7f0d6949bdb6d7d8774645273d23bf975"
+  }
+}

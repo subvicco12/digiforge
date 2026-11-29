@@ -1,0 +1,75 @@
+name: Shop 2 public dependency acquisition
+
+on:
+  workflow_dispatch:
+    inputs:
+      plan_sha256:
+        description: Reviewed public acquisition plan SHA-256
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: shop2-public-dependency-acquisition
+  cancel-in-progress: false
+
+jobs:
+  acquire:
+    if: >-
+      github.repository == 'subvicco12/digiforge' &&
+      github.event_name == 'workflow_dispatch' &&
+      github.run_attempt == 1 &&
+      github.ref == vars.DF_ACQUIRE_REF &&
+      github.sha == vars.DF_ACQUIRE_SHA &&
+      github.actor == vars.DF_ACQUIRE_ACTOR &&
+      inputs.plan_sha256 == vars.DF_ACQUIRE_PLAN_SHA256
+    runs-on: ubuntu-24.04
+    environment: shop2-public-dependency-acquisition
+    timeout-minutes: 25
+    steps:
+      - name: Check out only exact public acquisition sources
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          fetch-depth: 1
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            infrastructure/acquisition/
+            .github/workflows/shop2-dependency-acquisition.yml
+
+      - name: Acquire public dependency candidates
+        timeout-minutes: 22
+        working-directory: infrastructure/acquisition
+        shell: bash
+        env:
+          PLAN_SHA256: ${{ vars.DF_ACQUIRE_PLAN_SHA256 }}
+          REPOSITORY_VISIBILITY: ${{ github.event.repository.visibility }}
+          EXPECTED_SHA: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          test "$REPOSITORY_VISIBILITY" = public
+          test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
+          test "$(uname -m)" = x86_64
+          grep -qx 'VERSION_ID="24.04"' /etc/os-release
+          test "$(df -Pk "$RUNNER_TEMP" | awk 'NR==2 {print $4}')" -ge 8388608
+          umask 077
+          work=$(mktemp -d "$RUNNER_TEMP/shop2-acquire.XXXXXXXX")
+          trap 'rm -rf -- "$work"' EXIT
+          unset GH_TOKEN GITHUB_TOKEN ACTIONS_RUNTIME_TOKEN
+          rc=0
+          timeout --kill-after=10s 20m python3 acquire.py "$PLAN_SHA256" "$work" > "$work/receipt" || rc=$?
+          if test -s "$work/receipt"; then
+            test "$(wc -c < "$work/receipt")" -le 540672
+            cat "$work/receipt"
+            {
+              head -n 1 "$work/receipt"
+              tail -n 1 "$work/receipt"
+            } >> "$GITHUB_STEP_SUMMARY"
+          fi
+          if test "$rc" -ne 0; then
+            echo ACQUISITION_INCOMPLETE
+            exit "$rc"
+          fi
